@@ -39,8 +39,8 @@ class HDCF_Admin
 
     /**
      * The ONLY caller of HDCF_Repository::save_fields(). Both the capability check AND the
-     * nonce check run before a single byte of $_POST is read -- this is the exact gate the
-     * vulnerable competing plugins were missing (see class-hdcf-repository.php's docblock).
+     * nonce check run before a single byte of $_POST is read (see class-hdcf-repository.php's
+     * docblock).
      */
     public function save_fields()
     {

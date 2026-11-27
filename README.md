@@ -16,7 +16,7 @@ Fields are registered through WooCommerce's own native Checkout Fields API for t
 
 Checkout-field plugins keep shipping the same two bugs. This one closes both by construction:
 
-* **No unauthenticated file upload.** "Checkout Field Manager (Checkout Manager) for WooCommerce" (≤ 7.8.1) shipped CVE-2025-12500 (CWE-434, CVSS 5.3): its `ajax_checkout_attachment_upload` AJAX handler had no authorization check, letting unauthenticated visitors upload files. This plugin has no file field type, no attachment handling, and no AJAX handler at all — a shopper field is only ever text, a dropdown choice, or a checkbox.
+* **No unauthenticated file upload.** An attachment-upload AJAX handler with no authorization check lets unauthenticated visitors upload files (CWE-434). This plugin has no file field type, no attachment handling, and no AJAX handler at all -- a checkout field is only ever text, a dropdown choice, or a checkbox.
 * **No stored XSS.** Field definitions change only through one form that checks `manage_woocommerce` + a nonce; every submitted value is normalised to a plain scalar of a known type on save; every value is rendered only through WooCommerce's own escaping display layer or `woocommerce_form_field()`. There is no HTML / rich-text field type.
 * **One write path**, reached only after that capability + nonce check — no admin-init / bare-`$_GET` settings write.
 

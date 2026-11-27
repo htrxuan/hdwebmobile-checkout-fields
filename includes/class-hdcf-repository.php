@@ -10,15 +10,13 @@ if (!defined('ABSPATH')) {
  * The single source of truth for the custom checkout field definitions, and the only place
  * they are ever written.
  *
- * Competing "checkout field editor" plugins have repeatedly shipped two classes of bug this
- * class is built to make impossible:
+ * Checkout field editors are prone to two classes of bug this class is built to make
+ * impossible:
  *
- *  1. An unauthenticated file-upload endpoint. CVE-2025-12500 (CWE-434, CVSS 5.3) in
- *     "Checkout Field Manager (Checkout Manager) for WooCommerce" (<= 7.8.1): its
- *     `ajax_checkout_attachment_upload` AJAX action ran with no capability check, so any
- *     unauthenticated visitor could upload files to the server. This plugin closes that class
- *     by CONSTRUCTION: there is no "file" field type, no attachment handling, and no AJAX
- *     handler of any kind. A shopper's checkout field can only ever be a line of text, a
+ *  1. An unauthenticated file-upload endpoint (CWE-434): an attachment-upload AJAX action
+ *     with no capability check lets any visitor upload files to the server. This plugin closes
+ *     that class by CONSTRUCTION: there is no "file" field type, no attachment handling, and no
+ *     AJAX handler of any kind. A shopper's checkout field can only ever be a line of text, a
  *     choice from an admin-defined dropdown, or a checkbox -- there is nothing to upload to.
  *
  *  2. Stored XSS through an admin-defined label/option or a customer-submitted value that was
